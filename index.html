@@ -14,6 +14,33 @@
       </header>
 
       <section class="card">
+        <div class="calendar-header">
+          <button id="prevMonthBtn" class="ghost-btn" type="button" aria-label="Previous month">
+            ←
+          </button>
+          <h2 id="monthLabel">Month Year</h2>
+          <button id="nextMonthBtn" class="ghost-btn" type="button" aria-label="Next month">
+            →
+          </button>
+        </div>
+        <div class="day-labels">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2 id="agendaTitle">Schedule</h2>
+        <div id="agendaList" class="agenda-list"></div>
+      </section>
+
+      <section class="card">
         <h2>Create Activity</h2>
         <form id="scheduleForm" class="form-grid">
           <label>
@@ -56,33 +83,6 @@
           <button id="importJsonBtn" class="ghost-btn wide-btn" type="button">Import JSON</button>
         </div>
         <p id="transferMessage" class="transfer-message" aria-live="polite"></p>
-      </section>
-
-      <section class="card">
-        <div class="calendar-header">
-          <button id="prevMonthBtn" class="ghost-btn" type="button" aria-label="Previous month">
-            ←
-          </button>
-          <h2 id="monthLabel">Month Year</h2>
-          <button id="nextMonthBtn" class="ghost-btn" type="button" aria-label="Next month">
-            →
-          </button>
-        </div>
-        <div class="day-labels">
-          <span>Sun</span>
-          <span>Mon</span>
-          <span>Tue</span>
-          <span>Wed</span>
-          <span>Thu</span>
-          <span>Fri</span>
-          <span>Sat</span>
-        </div>
-        <div id="calendarGrid" class="calendar-grid"></div>
-      </section>
-
-      <section class="card">
-        <h2 id="agendaTitle">Schedule</h2>
-        <div id="agendaList" class="agenda-list"></div>
       </section>
     </main>
 
