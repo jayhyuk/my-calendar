@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6fb;
+  color: #13203a;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.4rem;
+}
+
+.app-header p {
+  margin: 0;
+  color: #465067;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 3px 12px rgba(19, 32, 58, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.helper-text {
+  margin: 0 0 0.7rem;
+  color: #4f5971;
+  font-size: 0.9rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #cfd6e6;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.primary-btn {
+  border: none;
+  border-radius: 10px;
+  background: #3663f5;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.primary-btn:active {
+  transform: scale(0.99);
+}
+
+.transfer-textarea {
+  min-height: 140px;
+  margin-bottom: 0.65rem;
+}
+
+.transfer-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+.wide-btn {
+  width: 100%;
+}
+
+.transfer-message {
+  min-height: 1.3em;
+  margin: 0.6rem 0 0;
+  color: #4f5971;
+  font-size: 0.88rem;
+}
+
+.transfer-message.success {
+  color: #137333;
+}
+
+.transfer-message.error {
+  color: #b3261e;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.calendar-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ghost-btn {
+  border: 1px solid #dbe2f1;
+  background: #fff;
+  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  color: #13203a;
+}
+
+.day-labels {
+  margin-top: 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  color: #65708b;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.calendar-grid {
+  margin-top: 0.35rem;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+}
+
+.day-cell,
+.blank-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+}
+
+.blank-cell {
+  background: transparent;
+}
+
+.day-cell {
+  border: 1px solid #e1e7f4;
+  background: #fff;
+  color: #15284b;
+  position: relative;
+}
+
+.day-cell.has-event::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3663f5;
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.day-cell.selected {
+  background: #3663f5;
+  color: #fff;
+  border-color: #3663f5;
+}
+
+.day-cell.selected.has-event::after {
+  background: #fff;
+}
+
+.agenda-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.agenda-item {
+  border: 1px solid #dfe6f6;
+  border-radius: 10px;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.agenda-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.agenda-time {
+  color: #1c4be4;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.agenda-name {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.agenda-description {
+  margin: 0;
+  color: #4f5971;
+  font-size: 0.9rem;
+}
+
+.delete-btn {
+  border: none;
+  border-radius: 8px;
+  background: #fbe5e5;
+  color: #ba2323;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.78rem;
+}
+
+.empty {
+  margin: 0;
+  color: #616d87;
+}
+
+@media (min-width: 640px) {
+  .app {
+    padding: 1.4rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid label:nth-child(3),
+  .form-grid label:nth-child(4),
+  .form-grid button {
+    grid-column: span 2;
+  }
+
+  .transfer-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
