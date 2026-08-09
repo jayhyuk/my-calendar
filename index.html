@@ -9,7 +9,17 @@
   <body>
     <main class="app">
       <header class="app-header">
-        <h1>Calendar Schedule Generator</h1>
+        <div class="header-top">
+          <h1>Calendar Schedule Generator</h1>
+          <div class="header-actions">
+            <button id="toggleTransferPanelBtn" class="ghost-menu-btn" type="button">
+              Data
+            </button>
+            <button id="openCreateModalBtn" class="primary-btn menu-btn" type="button">
+              + Create Activity
+            </button>
+          </div>
+        </div>
         <p>Add your plan by day, time, activity, and description.</p>
       </header>
 
@@ -41,34 +51,11 @@
       </section>
 
       <section class="card">
-        <h2>Create Activity</h2>
-        <form id="scheduleForm" class="form-grid">
-          <label>
-            Day
-            <input type="date" id="dayInput" required />
-          </label>
-          <label>
-            Time
-            <input type="time" id="timeInput" required />
-          </label>
-          <label>
-            Activity Name
-            <input type="text" id="nameInput" placeholder="Study Math" required />
-          </label>
-          <label>
-            Description
-            <textarea
-              id="descriptionInput"
-              rows="3"
-              placeholder="Chapter 3 review and exercises"
-              required
-            ></textarea>
-          </label>
-          <button type="submit" class="primary-btn">Generate Schedule</button>
-        </form>
+        <h2>Next 5 Upcoming</h2>
+        <div id="upcomingList" class="agenda-list"></div>
       </section>
 
-      <section class="card">
+      <section id="transferPanel" class="card hidden-panel">
         <h2>Export / Import JSON</h2>
         <p class="helper-text">Backup your schedule from localStorage or restore it from JSON.</p>
         <textarea
@@ -84,6 +71,41 @@
         </div>
         <p id="transferMessage" class="transfer-message" aria-live="polite"></p>
       </section>
+
+      <div id="createModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="createModalTitle">
+        <div class="modal-panel">
+          <div class="modal-header">
+            <h2 id="createModalTitle">Create Activity</h2>
+            <button id="closeCreateModalBtn" class="ghost-btn" type="button" aria-label="Close create activity form">
+              ✕
+            </button>
+          </div>
+          <form id="scheduleForm" class="form-grid">
+            <label>
+              Day
+              <input type="date" id="dayInput" required />
+            </label>
+            <label>
+              Time
+              <input type="time" id="timeInput" required />
+            </label>
+            <label>
+              Activity Name
+              <input type="text" id="nameInput" placeholder="Study Math" required />
+            </label>
+            <label>
+              Description
+              <textarea
+                id="descriptionInput"
+                rows="3"
+                placeholder="Chapter 3 review and exercises"
+                required
+              ></textarea>
+            </label>
+            <button type="submit" class="primary-btn">Generate Schedule</button>
+          </form>
+        </div>
+      </div>
     </main>
 
     <script src="script.js"></script>

@@ -8,6 +8,7 @@ const monthLabel = document.getElementById("monthLabel");
 const calendarGrid = document.getElementById("calendarGrid");
 const agendaTitle = document.getElementById("agendaTitle");
 const agendaList = document.getElementById("agendaList");
+const upcomingList = document.getElementById("upcomingList");
 const prevMonthBtn = document.getElementById("prevMonthBtn");
 const nextMonthBtn = document.getElementById("nextMonthBtn");
 const jsonTransferInput = document.getElementById("jsonTransferInput");
@@ -15,6 +16,11 @@ const exportJsonBtn = document.getElementById("exportJsonBtn");
 const copyJsonBtn = document.getElementById("copyJsonBtn");
 const importJsonBtn = document.getElementById("importJsonBtn");
 const transferMessage = document.getElementById("transferMessage");
+const transferPanel = document.getElementById("transferPanel");
+const toggleTransferPanelBtn = document.getElementById("toggleTransferPanelBtn");
+const openCreateModalBtn = document.getElementById("openCreateModalBtn");
+const closeCreateModalBtn = document.getElementById("closeCreateModalBtn");
+const createModal = document.getElementById("createModal");
 
 const today = new Date();
 const todayISO = toISODate(today);
@@ -23,6 +29,30 @@ let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
 let activities = loadActivities();
 
 dayInput.value = todayISO;
+
+openCreateModalBtn.addEventListener("click", () => {
+  openCreateModal();
+});
+
+toggleTransferPanelBtn.addEventListener("click", () => {
+  toggleTransferPanel();
+});
+
+closeCreateModalBtn.addEventListener("click", () => {
+  closeCreateModal();
+});
+
+createModal.addEventListener("click", (event) => {
+  if (event.target === createModal) {
+    closeCreateModal();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !createModal.classList.contains("hidden")) {
+    closeCreateModal();
+  }
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -47,6 +77,8 @@ form.addEventListener("submit", (event) => {
 
   renderCalendar();
   renderAgenda();
+  renderUpcoming();
+  closeCreateModal();
 });
 
 prevMonthBtn.addEventListener("click", () => {
@@ -90,6 +122,7 @@ agendaList.addEventListener("click", (event) => {
   saveActivities();
   renderCalendar();
   renderAgenda();
+  renderUpcoming();
 });
 
 exportJsonBtn.addEventListener("click", () => {
@@ -134,6 +167,7 @@ importJsonBtn.addEventListener("click", () => {
 
     renderCalendar();
     renderAgenda();
+    renderUpcoming();
     setTransferMessage(`Imported ${activities.length} activities.`, "success");
   } catch (error) {
     const message =
@@ -146,6 +180,7 @@ importJsonBtn.addEventListener("click", () => {
 
 renderCalendar();
 renderAgenda();
+renderUpcoming();
 
 function renderCalendar() {
   const year = displayedMonth.getFullYear();
@@ -216,6 +251,40 @@ function renderAgenda() {
       </article>
     `
     )
+    .join("");
+}
+
+function renderUpcoming() {
+  const now = new Date();
+  const upcomingItems = activities
+    .filter((item) => toEventDate(item.day, item.time) >= now)
+    .sort((a, b) => toEventDate(a.day, a.time) - toEventDate(b.day, b.time))
+    .slice(0, 5);
+
+  if (upcomingItems.length === 0) {
+    upcomingList.innerHTML = `<p class="empty">No upcoming activities.</p>`;
+    return;
+  }
+
+  upcomingList.innerHTML = upcomingItems
+    .map((item) => {
+      const dateLabel = new Date(`${item.day}T${item.time}:00`).toLocaleString(undefined, {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      return `
+      <article class="agenda-item">
+        <div class="agenda-top">
+          <span class="agenda-time">${dateLabel}</span>
+        </div>
+        <h3 class="agenda-name">${escapeHTML(item.name)}</h3>
+        <p class="agenda-description">${escapeHTML(item.description)}</p>
+      </article>
+    `;
+    })
     .join("");
 }
 
@@ -329,6 +398,28 @@ function normalizeActivity(item, itemNumber) {
 
   const id = typeof item.id === "string" && item.id.trim() ? item.id.trim() : createId();
   return { id, day, time, name, description };
+}
+
+function toEventDate(day, time) {
+  return new Date(`${day}T${time}:00`);
+}
+
+function openCreateModal() {
+  dayInput.value = selectedDate;
+  createModal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+  nameInput.focus();
+}
+
+function closeCreateModal() {
+  createModal.classList.add("hidden");
+  document.body.classList.remove("modal-open");
+}
+
+function toggleTransferPanel() {
+  const isHidden = transferPanel.classList.contains("hidden-panel");
+  transferPanel.classList.toggle("hidden-panel");
+  toggleTransferPanelBtn.textContent = isHidden ? "Hide Data" : "Data";
 }
 
 async function copyText(text) {
